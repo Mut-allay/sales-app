@@ -6,7 +6,6 @@ import EditableSelect from './EditableSelect'
 import EditableTextarea from './EditableTextarea'
 import EditableCalendarInput from './EditableCalendarInput'
 import countryList from '../data/countryList'
-import { Image } from '@react-pdf/renderer'
 import EditableFileImage from './EditableFileImage'
 import Document from './Document'
 import Page from './Page'
@@ -163,27 +162,42 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
               />
             </View>
             <View className="center" pdfMode={pdfMode}>
-              {pdfMode ? (
-                <>
-                  <Text className="fs-20 bold" pdfMode={true}>
-                    Electrocom electronics Solutions limited
-                  </Text>
-                  <Text pdfMode={true}>Lusaka,zambia</Text>
-                  <Text pdfMode={true}>📱 +260777119322 ✉ itsolutions@electrocomit.net</Text>
-                  <Text pdfMode={true}>TPIN 2003512671</Text>
-                </>
-              ) : (
-                <>
-                  <p className="fs-20 bold" style={{ margin: '4px 0' }}>
-                    Electrocom electronics Solutions limited
-                  </p>
-                  <p style={{ margin: '2px 0' }}>Lusaka,zambia</p>
-                  <p style={{ margin: '2px 0' }}>
-                    📱 +260777119322 ✉ itsolutions@electrocomit.net
-                  </p>
-                  <p style={{ margin: '2px 0' }}>TPIN 2003512671</p>
-                </>
-              )}
+              <EditableInput
+                className="fs-20 bold center"
+                value={invoice.companyName}
+                onChange={(value) => handleChange('companyName', value)}
+                pdfMode={pdfMode}
+              />
+              <EditableInput
+                className="center"
+                value={invoice.companyAddress}
+                onChange={(value) => handleChange('companyAddress', value)}
+                pdfMode={pdfMode}
+              />
+              <EditableInput
+                className="center"
+                value={invoice.companyCountry}
+                onChange={(value) => handleChange('companyCountry', value)}
+                pdfMode={pdfMode}
+              />
+              <EditableInput
+                className="center"
+                value={invoice.companyPhone}
+                onChange={(value) => handleChange('companyPhone', value)}
+                pdfMode={pdfMode}
+              />
+              <EditableInput
+                className="center"
+                value={invoice.companyEmail}
+                onChange={(value) => handleChange('companyEmail', value)}
+                pdfMode={pdfMode}
+              />
+              <EditableInput
+                className="center"
+                value={invoice.companyTpin}
+                onChange={(value) => handleChange('companyTpin', value)}
+                pdfMode={pdfMode}
+              />
             </View>
           </View>
           <View className="w-50" pdfMode={pdfMode}>
@@ -468,7 +482,7 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
           </View>
         </View>
 
-        {documentType !== 'quotation' && (
+        {documentType !== 'receipt' && (
           <View className="mt-20" pdfMode={pdfMode}>
             <EditableInput
               className="bold w-100"
@@ -483,9 +497,94 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
               onChange={(value) => handleChange('notes', value)}
               pdfMode={pdfMode}
             />
+
+            <View className="flex mt-10 mm-row" pdfMode={pdfMode}>
+              <View className="bt-cell bt-label" pdfMode={pdfMode}>
+                <Text className="bold center" pdfMode={pdfMode}>
+                  Mobile Money Number
+                </Text>
+              </View>
+              <View className="bt-cell bt-value" pdfMode={pdfMode}>
+                <EditableInput
+                  className="center"
+                  placeholder="e.g. 0977 123 456"
+                  value={invoice.mobileMoneyNumber}
+                  onChange={(value) => handleChange('mobileMoneyNumber', value)}
+                  pdfMode={pdfMode}
+                />
+              </View>
+            </View>
+
+            <View className="mt-10" pdfMode={pdfMode}>
+              <Text className="bold" pdfMode={pdfMode}>
+                Bank Details
+              </Text>
+              <View className="bank-table mt-5" pdfMode={pdfMode}>
+                <View className="flex bt-row" pdfMode={pdfMode}>
+                  <View className="bt-cell bt-label" pdfMode={pdfMode}>
+                    <Text className="bold center" pdfMode={pdfMode}>
+                      Account Name
+                    </Text>
+                  </View>
+                  <View className="bt-cell bt-value" pdfMode={pdfMode}>
+                    <EditableInput
+                      className="center"
+                      value={invoice.bankAccountName}
+                      onChange={(value) => handleChange('bankAccountName', value)}
+                      pdfMode={pdfMode}
+                    />
+                  </View>
+                </View>
+                <View className="flex bt-row" pdfMode={pdfMode}>
+                  <View className="bt-cell bt-label" pdfMode={pdfMode}>
+                    <Text className="bold center" pdfMode={pdfMode}>
+                      Account no.
+                    </Text>
+                  </View>
+                  <View className="bt-cell bt-value" pdfMode={pdfMode}>
+                    <EditableInput
+                      className="center"
+                      value={invoice.bankAccountNumber}
+                      onChange={(value) => handleChange('bankAccountNumber', value)}
+                      pdfMode={pdfMode}
+                    />
+                  </View>
+                </View>
+                <View className="flex bt-row" pdfMode={pdfMode}>
+                  <View className="bt-cell bt-label" pdfMode={pdfMode}>
+                    <Text className="bold center" pdfMode={pdfMode}>
+                      Branch name and no.
+                    </Text>
+                  </View>
+                  <View className="bt-cell bt-value" pdfMode={pdfMode}>
+                    <EditableInput
+                      className="center"
+                      value={invoice.bankBranchName}
+                      onChange={(value) => handleChange('bankBranchName', value)}
+                      pdfMode={pdfMode}
+                    />
+                  </View>
+                </View>
+                <View className="flex bt-row bt-last-row" pdfMode={pdfMode}>
+                  <View className="bt-cell bt-label" pdfMode={pdfMode}>
+                    <Text className="bold center" pdfMode={pdfMode}>
+                      Swift Code
+                    </Text>
+                  </View>
+                  <View className="bt-cell bt-value" pdfMode={pdfMode}>
+                    <EditableInput
+                      className="center"
+                      value={invoice.bankSwiftCode}
+                      onChange={(value) => handleChange('bankSwiftCode', value)}
+                      pdfMode={pdfMode}
+                    />
+                  </View>
+                </View>
+              </View>
+            </View>
           </View>
         )}
-        {documentType !== 'receipt' && documentType !== 'quotation' && (
+        {documentType !== 'receipt' && (
           <View className="mt-20" pdfMode={pdfMode}>
             <EditableInput
               className="bold w-100"
