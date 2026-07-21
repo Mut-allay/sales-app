@@ -6,8 +6,8 @@ import EditableSelect from './EditableSelect'
 import EditableTextarea from './EditableTextarea'
 import EditableCalendarInput from './EditableCalendarInput'
 import countryList from '../data/countryList'
-import logoBase64 from '../data/logoBase64'
 import { Image } from '@react-pdf/renderer'
+import EditableFileImage from './EditableFileImage'
 import Document from './Document'
 import Page from './Page'
 import View from './View'
@@ -39,7 +39,6 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
   const [invoiceState, setInvoice] = useState<Invoice>(data ? { ...data } : { ...initialInvoice })
   const invoice = pdfMode && data ? data : invoiceState
   const [subTotal, setSubTotal] = useState<number>()
-  const [saleTax, setSaleTax] = useState<number>()
 
   const dateFormat = 'MMM dd, yyyy'
   const invoiceDate = invoice.invoiceDate !== '' ? new Date(invoice.invoiceDate) : new Date()
@@ -130,14 +129,6 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
   }, [invoice.productLines])
 
   useEffect(() => {
-    const match = invoice.taxLabel.match(/(\d+)%/)
-    const taxRate = match ? parseFloat(match[1]) : 0
-    const saleTax = subTotal ? (subTotal * taxRate) / 100 : 0
-
-    setSaleTax(saleTax)
-  }, [subTotal, invoice.taxLabel])
-
-  useEffect(() => {
     if (onChange) {
       onChange(invoice)
     }
@@ -156,58 +147,61 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
         )}
 
         <View className="flex" pdfMode={pdfMode}>
-          <View className="w-50" pdfMode={pdfMode}>
-            {pdfMode ? (
-              <Image
-                style={{ maxWidth: invoice.logoWidth || 150 }}
-                src={logoBase64}
+          <View
+            className="w-60 flex align-center"
+            pdfMode={pdfMode}
+          >
+            <View className="mr-20" pdfMode={pdfMode}>
+              <EditableFileImage
+                className="logo"
+                placeholder="Upload Logo"
+                value={invoice.logo}
+                width={invoice.logoWidth}
+                pdfMode={pdfMode}
+                onChangeImage={(value) => handleChange('logo', value)}
+                onChangeWidth={(value) => handleChange('logoWidth', value)}
               />
-            ) : (
-              <img
-                src={logoBase64}
-                alt="Company Logo"
-                className="image__img"
-                style={{ maxWidth: invoice.logoWidth || 150 }}
-              />
-            )}
-            {pdfMode ? (
-              <Text className="fs-20 bold" pdfMode={true}>Open Sky Ventures</Text>
-            ) : (
-              <p className="fs-20 bold" style={{ margin: '4px 0' }}>Open Sky Ventures</p>
-            )}
-            <EditableInput
-              placeholder="Your Name"
-              value={invoice.name}
-              onChange={(value) => handleChange('name', value)}
-              pdfMode={pdfMode}
-            />
-            <EditableInput
-              placeholder="Company's Address"
-              value={invoice.companyAddress}
-              onChange={(value) => handleChange('companyAddress', value)}
-              pdfMode={pdfMode}
-            />
-            <EditableInput
-              placeholder="City"
-              value={invoice.companyAddress2}
-              onChange={(value) => handleChange('companyAddress2', value)}
-              pdfMode={pdfMode}
-            />
-            <EditableSelect
-              options={countryList}
-              value={invoice.companyCountry}
-              onChange={(value) => handleChange('companyCountry', value)}
-              pdfMode={pdfMode}
-            />
+            </View>
+            <View className="center" pdfMode={pdfMode}>
+              {pdfMode ? (
+                <>
+                  <Text className="fs-20 bold" pdfMode={true}>
+                    Electrocom electronics Solutions limited
+                  </Text>
+                  <Text pdfMode={true}>Lusaka,zambia</Text>
+                  <Text pdfMode={true}>📱 +260777119322 ✉ itsolutions@electrocomit.net</Text>
+                  <Text pdfMode={true}>TPIN 2003512671</Text>
+                </>
+              ) : (
+                <>
+                  <p className="fs-20 bold" style={{ margin: '4px 0' }}>
+                    Electrocom electronics Solutions limited
+                  </p>
+                  <p style={{ margin: '2px 0' }}>Lusaka,zambia</p>
+                  <p style={{ margin: '2px 0' }}>
+                    📱 +260777119322 ✉ itsolutions@electrocomit.net
+                  </p>
+                  <p style={{ margin: '2px 0' }}>TPIN 2003512671</p>
+                </>
+              )}
+            </View>
           </View>
           <View className="w-50" pdfMode={pdfMode}>
             {pdfMode ? (
               <Text className="fs-32 right bold" pdfMode={true}>
-                {documentType === 'quotation' ? 'QUOTATION' : documentType === 'receipt' ? 'RECEIPT' : 'INVOICE'}
+                {documentType === 'quotation'
+                  ? 'QUOTATION'
+                  : documentType === 'receipt'
+                    ? 'RECEIPT'
+                    : 'INVOICE'}
               </Text>
             ) : (
               <p className="fs-32 right bold" style={{ margin: 0 }}>
-                {documentType === 'quotation' ? 'QUOTATION' : documentType === 'receipt' ? 'RECEIPT' : 'INVOICE'}
+                {documentType === 'quotation'
+                  ? 'QUOTATION'
+                  : documentType === 'receipt'
+                    ? 'RECEIPT'
+                    : 'INVOICE'}
               </p>
             )}
           </View>
@@ -217,7 +211,13 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
           <View className="w-55" pdfMode={pdfMode}>
             <EditableInput
               className="bold dark mb-5"
-              value={documentType === 'quotation' ? 'Quote:' : documentType === 'receipt' ? 'Receipt:' : 'Bill To:'}
+              value={
+                documentType === 'quotation'
+                  ? 'Quote:'
+                  : documentType === 'receipt'
+                    ? 'Receipt:'
+                    : 'Bill To:'
+              }
               onChange={(value) => handleChange('billTo', value)}
               pdfMode={pdfMode}
             />
@@ -251,14 +251,26 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
               <View className="w-40" pdfMode={pdfMode}>
                 <EditableInput
                   className="bold"
-                  value={documentType === 'quotation' ? 'Quote#' : documentType === 'receipt' ? 'Receipt#' : 'Invoice#'}
+                  value={
+                    documentType === 'quotation'
+                      ? 'Quote#'
+                      : documentType === 'receipt'
+                        ? 'Receipt#'
+                        : 'Invoice#'
+                  }
                   onChange={(value) => handleChange('invoiceTitleLabel', value)}
                   pdfMode={pdfMode}
                 />
               </View>
               <View className="w-60" pdfMode={pdfMode}>
                 <EditableInput
-                  placeholder={documentType === 'quotation' ? 'Quote' : documentType === 'receipt' ? 'Receipt' : 'INV-12'}
+                  placeholder={
+                    documentType === 'quotation'
+                      ? 'Quote'
+                      : documentType === 'receipt'
+                        ? 'Receipt'
+                        : 'INV-12'
+                  }
                   value={invoice.invoiceTitle}
                   onChange={(value) => handleChange('invoiceTitle', value)}
                   pdfMode={pdfMode}
@@ -269,7 +281,11 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
               <View className="w-40" pdfMode={pdfMode}>
                 <EditableInput
                   className="bold"
-                  value={documentType === 'quotation' || documentType === 'receipt' ? 'Date' : 'Invoice Date'}
+                  value={
+                    documentType === 'quotation' || documentType === 'receipt'
+                      ? 'Date'
+                      : 'Invoice Date'
+                  }
                   onChange={(value) => handleChange('invoiceDateLabel', value)}
                   pdfMode={pdfMode}
                 />
@@ -425,20 +441,6 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
                 </Text>
               </View>
             </View>
-            <View className="flex" pdfMode={pdfMode}>
-              <View className="w-50 p-5" pdfMode={pdfMode}>
-                <EditableInput
-                  value={invoice.taxLabel}
-                  onChange={(value) => handleChange('taxLabel', value)}
-                  pdfMode={pdfMode}
-                />
-              </View>
-              <View className="w-50 p-5" pdfMode={pdfMode}>
-                <Text className="right bold dark" pdfMode={pdfMode}>
-                  {saleTax?.toFixed(2)}
-                </Text>
-              </View>
-            </View>
             <View className="flex bg-gray p-5" pdfMode={pdfMode}>
               <View className="w-50 p-5" pdfMode={pdfMode}>
                 <EditableInput
@@ -456,8 +458,8 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
                   pdfMode={pdfMode}
                 />
                 <Text className="right bold dark w-auto" pdfMode={pdfMode}>
-                  {(typeof subTotal !== 'undefined' && typeof saleTax !== 'undefined'
-                    ? subTotal + saleTax
+                  {(typeof subTotal !== 'undefined'
+                    ? subTotal
                     : 0
                   ).toFixed(2)}
                 </Text>

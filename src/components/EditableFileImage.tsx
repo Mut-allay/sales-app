@@ -1,4 +1,4 @@
-import { FC, useRef, useState } from 'react'
+import { FC, useRef, useState, KeyboardEvent } from 'react'
 import Slider from 'rc-slider'
 import { Image } from '@react-pdf/renderer'
 import useOnClickOutside from '../hooks/useOnClickOutside'
@@ -27,6 +27,8 @@ const EditableFileImage: FC<Props> = ({
   const fileInput = useRef<HTMLInputElement>(null)
   const widthWrapper = useRef<HTMLDivElement>(null)
   const [isEditing, setIsEditing] = useState<boolean>(false)
+  const [showUrlInput, setShowUrlInput] = useState<boolean>(false)
+  const [urlValue, setUrlValue] = useState<string>('')
   const marks = {
     100: '100px',
     150: '150px',
@@ -80,6 +82,19 @@ const EditableFileImage: FC<Props> = ({
     }
   }
 
+  const handleUrlSubmit = () => {
+    if (urlValue.trim() && typeof onChangeImage === 'function') {
+      onChangeImage(urlValue.trim())
+      setShowUrlInput(false)
+      setUrlValue('')
+    }
+  }
+
+  const handleUrlKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') handleUrlSubmit()
+    if (e.key === 'Escape') setShowUrlInput(false)
+  }
+
   if (pdfMode) {
     if (value) {
       return (
@@ -99,9 +114,30 @@ const EditableFileImage: FC<Props> = ({
   return (
     <div className={`image ${value ? 'mb-5' : ''} ${className ? className : ''}`}>
       {!value ? (
-        <button type="button" className="image__upload" onClick={handleUpload}>
-          {placeholder}
-        </button>
+        <>
+          <button type="button" className="image__upload" onClick={handleUpload}>
+            {placeholder}
+          </button>
+          <button type="button" className="image__upload" onClick={() => setShowUrlInput((v) => !v)}>
+            URL
+          </button>
+          {showUrlInput && (
+            <div className="image__url-wrapper">
+              <input
+                type="url"
+                className="image__url-input"
+                placeholder="Paste image URL…"
+                value={urlValue}
+                onChange={(e) => setUrlValue(e.target.value)}
+                onKeyDown={handleUrlKeyDown}
+                autoFocus
+              />
+              <button type="button" onClick={handleUrlSubmit}>
+                OK
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <>
           <img
@@ -111,9 +147,28 @@ const EditableFileImage: FC<Props> = ({
             style={{ maxWidth: width || 100 }}
           />
 
-          <button type="button" className="image__change" onClick={handleUpload}>
+          <button type="button" className="image__change image__change--file" onClick={handleUpload}>
             Change Image
           </button>
+          <button type="button" className="image__change image__change--url" onClick={() => setShowUrlInput((v) => !v)}>
+            Change URL
+          </button>
+          {showUrlInput && (
+            <div className="image__url-wrapper">
+              <input
+                type="url"
+                className="image__url-input"
+                placeholder="Paste image URL…"
+                value={urlValue}
+                onChange={(e) => setUrlValue(e.target.value)}
+                onKeyDown={handleUrlKeyDown}
+                autoFocus
+              />
+              <button type="button" onClick={handleUrlSubmit}>
+                OK
+              </button>
+            </div>
+          )}
 
           <button type="button" className="image__edit" onClick={handleEdit}>
             Resize Image

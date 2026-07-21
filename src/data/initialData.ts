@@ -1,5 +1,5 @@
 import { ProductLine, Invoice } from './types'
-import logoBase64 from './logoBase64'
+
 export const initialProductLine: ProductLine = {
   description: '',
   quantity: '1',
@@ -7,10 +7,10 @@ export const initialProductLine: ProductLine = {
 }
 
 export const initialInvoice: Invoice = {
-  logo: logoBase64,
+  logo: '',
   logoWidth: 150,
   title: 'INVOICE',
-  companyName: 'Open Sky Ventures',
+  companyName: 'Electrocom electronics Solutions limited',
   name: '',
   companyAddress: '',
   companyAddress2: '',
@@ -40,7 +40,6 @@ export const initialInvoice: Invoice = {
     { ...initialProductLine },
   ],
   subTotalLabel: 'Sub Total',
-  taxLabel: 'VAT (16%)',
   totalLabel: 'TOTAL',
   currency: 'K',
   notesLabel: 'Notes',

@@ -19,8 +19,7 @@ const HistoryPage: FC = () => {
   const [filter, setFilter] = useState<DocumentType | 'all'>('all')
   const [confirmClear, setConfirmClear] = useState(false)
 
-  const filtered =
-    filter === 'all' ? history : history.filter((e) => e.documentType === filter)
+  const filtered = filter === 'all' ? history : history.filter((e) => e.documentType === filter)
 
   function handleClear() {
     setHistory([])
@@ -50,10 +49,7 @@ const HistoryPage: FC = () => {
                   </button>
                 </>
               ) : (
-                <button
-                  className="history-page__clear-btn"
-                  onClick={() => setConfirmClear(true)}
-                >
+                <button className="history-page__clear-btn" onClick={() => setConfirmClear(true)}>
                   Clear History
                 </button>
               )}
@@ -87,9 +83,7 @@ const HistoryPage: FC = () => {
                   >
                     {entry.documentType}
                   </span>
-                  <span className="history-page__title">
-                    {entry.title || 'Untitled'}
-                  </span>
+                  <span className="history-page__title">{entry.title || 'Untitled'}</span>
                 </div>
                 <div className="history-page__card-details">
                   {entry.clientName && (

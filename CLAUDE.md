@@ -27,6 +27,7 @@ The wrapper components — `Document`, `Page`, `View`, `Text` — switch between
 ### Styling for PDF vs HTML
 
 CSS utility classes (e.g. `"flex w-50 bold"`) serve double duty:
+
 - In HTML mode: applied directly as `className` strings, resolved by SCSS in `src/scss/`
 - In PDF mode: passed to `compose()` (`src/styles/compose.ts`), which maps class name strings to the `CSSProperties` objects defined in `src/styles/styles.ts`
 

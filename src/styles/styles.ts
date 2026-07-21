@@ -113,6 +113,18 @@ const styles: CSSClasses = {
     textAlign: 'right',
   },
 
+  center: {
+    textAlign: 'center',
+  },
+
+  'align-center': {
+    alignItems: 'center',
+  },
+
+  'mr-20': {
+    marginRight: '20px',
+  },
+
   bold: {
     fontWeight: 'bold',
   },

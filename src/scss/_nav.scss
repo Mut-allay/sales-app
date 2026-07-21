@@ -20,7 +20,9 @@
     color: $color-dark-2;
     font-size: 14px;
     font-weight: 600;
-    transition: background 0.15s, color 0.15s;
+    transition:
+      background 0.15s,
+      color 0.15s;
     white-space: nowrap;
 
     @media (max-width: 600px) {

@@ -44,9 +44,7 @@ const ContactsPage: FC = () => {
 
     let updated: Contact[]
     if (editingId) {
-      updated = contacts.map((c) =>
-        c.id === editingId ? { ...c, ...form } : c
-      )
+      updated = contacts.map((c) => (c.id === editingId ? { ...c, ...form } : c))
     } else {
       const newContact: Contact = {
         ...form,
