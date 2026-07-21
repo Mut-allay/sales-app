@@ -20,6 +20,8 @@
 
 .w-auto {
   width: auto !important;
+  flex: 1;
+  min-width: 0;
 }
 
 .w-100 {
@@ -109,10 +111,22 @@
   margin-top: 8px;
 }
 
+// No-wrap flex override (totals rows must never stack)
+.flex-nowrap {
+  flex-wrap: nowrap !important;
+}
+
+// Narrow currency symbol input — overrides the default .input width: 98%
+.currency-input {
+  width: 36px !important;
+  flex: 0 0 36px;
+  min-width: 0;
+  padding-right: 0;
+}
+
 // Bank details table
 .bank-table {
   border: 1px solid $color-dark;
-  border-bottom: none;
 
   .bt-row {
     border-bottom: 1px solid $color-dark;

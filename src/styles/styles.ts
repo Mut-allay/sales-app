@@ -171,9 +171,17 @@ const styles: CSSClasses = {
     flexDirection: 'row',
   },
 
+  'flex-nowrap': {
+    flexWrap: 'nowrap',
+  },
+
+  'currency-input': {
+    flex: 0,
+    paddingRight: '4px',
+  },
+
   'bank-table': {
     border: '1px solid #222',
-    borderBottom: 'none',
   },
 
   'bt-row': {
