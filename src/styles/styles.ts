@@ -155,6 +155,62 @@ const styles: CSSClasses = {
   logo: {
     display: 'block',
   },
+
+  'bank-row': {
+    borderBottom: '1px solid #e3e3e3',
+  },
+
+  'mt-5': {
+    marginTop: '5px',
+  },
+
+  'mm-row': {
+    border: '1px solid #222',
+    marginTop: '8px',
+    display: 'flex',
+    flexDirection: 'row',
+  },
+
+  'flex-nowrap': {
+    flexWrap: 'nowrap',
+  },
+
+  'currency-input': {
+    flex: 0,
+    paddingRight: '4px',
+  },
+
+  'bank-table': {
+    border: '1px solid #222',
+  },
+
+  'bt-row': {
+    borderBottom: '1px solid #222',
+    display: 'flex',
+    flexDirection: 'row',
+  },
+
+  'bt-last-row': {
+    borderBottom: 'none',
+  },
+
+  'bt-label': {
+    width: '50%',
+    borderRight: '1px solid #222',
+    padding: '10px 8px',
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+
+  'bt-value': {
+    width: '50%',
+    padding: '10px 8px',
+    textAlign: 'center',
+  },
+
+  'bt-cell': {
+    padding: '10px 8px',
+  },
 }
 
 export default styles
