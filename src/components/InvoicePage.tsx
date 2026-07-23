@@ -145,7 +145,7 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
           />
         )}
 
-        <View className="flex" pdfMode={pdfMode}>
+        <View className="flex align-top invoice-header" pdfMode={pdfMode}>
           <View
             className="w-60 flex align-center"
             pdfMode={pdfMode}
@@ -221,7 +221,7 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
           </View>
         </View>
 
-        <View className="flex mt-40" pdfMode={pdfMode}>
+        <View className="flex mt-40 align-top flex-nowrap" pdfMode={pdfMode}>
           <View className="w-55" pdfMode={pdfMode}>
             <EditableInput
               className="bold dark mb-5"
@@ -490,15 +490,8 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
               onChange={(value) => handleChange('notesLabel', value)}
               pdfMode={pdfMode}
             />
-            <EditableTextarea
-              className="w-100"
-              rows={2}
-              value={invoice.notes}
-              onChange={(value) => handleChange('notes', value)}
-              pdfMode={pdfMode}
-            />
 
-            <View className="flex mt-10 mm-row" pdfMode={pdfMode}>
+            <View className="flex mm-row" pdfMode={pdfMode}>
               <View className="bt-cell bt-label" pdfMode={pdfMode}>
                 <Text className="bold center" pdfMode={pdfMode}>
                   Mobile Money Number
