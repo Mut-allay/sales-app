@@ -62,18 +62,10 @@
 
 .w-17 {
   width: 17%;
-
-  @media (max-width: 600px) {
-    width: 33%;
-  }
 }
 
 .w-18 {
   width: 18%;
-
-  @media (max-width: 600px) {
-    width: 34%;
-  }
 }
 
 .w-60 {
@@ -184,5 +176,10 @@
   .row:hover &,
   .row:focus-within & {
     opacity: 1;
+  }
+
+  @media (max-width: 600px) {
+    right: 4px;
+    top: 4px;
   }
 }
