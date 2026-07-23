@@ -127,18 +127,29 @@
   }
 }
 
-// Header row — stays horizontal on all screens
+// Header row — always 3 columns: logo | company (flex-1) | doc title
 .invoice-header {
   flex-wrap: nowrap !important;
 
   > * {
     min-width: 0;
   }
+}
+
+// Logo column: fixed width, shrinks to content
+.logo-col {
+  flex-shrink: 0;
+  margin-right: 8px;
 
   @media (max-width: 600px) {
-    > .w-60 { width: 58% !important; }
-    > .w-50 { width: 42% !important; }
+    margin-right: 6px;
   }
+}
+
+// Document title column (INVOICE / QUOTATION / RECEIPT): fixed, right-aligned
+.doc-title-col {
+  flex-shrink: 0;
+  padding-left: 8px;
 }
 
 // Narrow currency symbol input — overrides the default .input width: 98%

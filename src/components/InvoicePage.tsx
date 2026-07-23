@@ -146,61 +146,61 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
         )}
 
         <View className="flex align-top invoice-header" pdfMode={pdfMode}>
-          <View
-            className="w-60 flex align-center"
-            pdfMode={pdfMode}
-          >
-            <View className="mr-20" pdfMode={pdfMode}>
-              <EditableFileImage
-                className="logo"
-                placeholder="Upload Logo"
-                value={invoice.logo}
-                width={invoice.logoWidth}
-                pdfMode={pdfMode}
-                onChangeImage={(value) => handleChange('logo', value)}
-                onChangeWidth={(value) => handleChange('logoWidth', value)}
-              />
-            </View>
-            <View className="center" pdfMode={pdfMode}>
-              <EditableInput
-                className="fs-20 bold center"
-                value={invoice.companyName}
-                onChange={(value) => handleChange('companyName', value)}
-                pdfMode={pdfMode}
-              />
-              <EditableInput
-                className="center"
-                value={invoice.companyAddress}
-                onChange={(value) => handleChange('companyAddress', value)}
-                pdfMode={pdfMode}
-              />
-              <EditableInput
-                className="center"
-                value={invoice.companyCountry}
-                onChange={(value) => handleChange('companyCountry', value)}
-                pdfMode={pdfMode}
-              />
-              <EditableInput
-                className="center"
-                value={invoice.companyPhone}
-                onChange={(value) => handleChange('companyPhone', value)}
-                pdfMode={pdfMode}
-              />
-              <EditableInput
-                className="center"
-                value={invoice.companyEmail}
-                onChange={(value) => handleChange('companyEmail', value)}
-                pdfMode={pdfMode}
-              />
-              <EditableInput
-                className="center"
-                value={invoice.companyTpin}
-                onChange={(value) => handleChange('companyTpin', value)}
-                pdfMode={pdfMode}
-              />
-            </View>
+          {/* Logo — left column */}
+          <View className="logo-col" pdfMode={pdfMode}>
+            <EditableFileImage
+              className="logo"
+              placeholder="Upload Logo"
+              value={invoice.logo}
+              width={invoice.logoWidth}
+              pdfMode={pdfMode}
+              onChangeImage={(value) => handleChange('logo', value)}
+              onChangeWidth={(value) => handleChange('logoWidth', value)}
+            />
           </View>
-          <View className="w-50" pdfMode={pdfMode}>
+
+          {/* Company details — center column */}
+          <View className="w-auto" pdfMode={pdfMode}>
+            <EditableInput
+              className="fs-20 bold center"
+              value={invoice.companyName}
+              onChange={(value) => handleChange('companyName', value)}
+              pdfMode={pdfMode}
+            />
+            <EditableInput
+              className="center"
+              value={invoice.companyAddress}
+              onChange={(value) => handleChange('companyAddress', value)}
+              pdfMode={pdfMode}
+            />
+            <EditableInput
+              className="center"
+              value={invoice.companyCountry}
+              onChange={(value) => handleChange('companyCountry', value)}
+              pdfMode={pdfMode}
+            />
+            <EditableInput
+              className="center"
+              value={invoice.companyPhone}
+              onChange={(value) => handleChange('companyPhone', value)}
+              pdfMode={pdfMode}
+            />
+            <EditableInput
+              className="center"
+              value={invoice.companyEmail}
+              onChange={(value) => handleChange('companyEmail', value)}
+              pdfMode={pdfMode}
+            />
+            <EditableInput
+              className="center"
+              value={invoice.companyTpin}
+              onChange={(value) => handleChange('companyTpin', value)}
+              pdfMode={pdfMode}
+            />
+          </View>
+
+          {/* Document title — right column */}
+          <View className="doc-title-col" pdfMode={pdfMode}>
             {pdfMode ? (
               <Text className="fs-32 right bold" pdfMode={true}>
                 {documentType === 'quotation'
@@ -261,10 +261,10 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
             />
           </View>
           <View className="w-45" pdfMode={pdfMode}>
-            <View className="flex mb-5" pdfMode={pdfMode}>
+            <View className="flex mb-5 flex-nowrap" pdfMode={pdfMode}>
               <View className="w-40" pdfMode={pdfMode}>
                 <EditableInput
-                  className="bold"
+                  className="bold right"
                   value={
                     documentType === 'quotation'
                       ? 'Quote#'
@@ -278,6 +278,7 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
               </View>
               <View className="w-60" pdfMode={pdfMode}>
                 <EditableInput
+                  className="right"
                   placeholder={
                     documentType === 'quotation'
                       ? 'Quote'
@@ -291,10 +292,10 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
                 />
               </View>
             </View>
-            <View className="flex mb-5" pdfMode={pdfMode}>
+            <View className="flex mb-5 flex-nowrap" pdfMode={pdfMode}>
               <View className="w-40" pdfMode={pdfMode}>
                 <EditableInput
-                  className="bold"
+                  className="bold right"
                   value={
                     documentType === 'quotation' || documentType === 'receipt'
                       ? 'Date'
@@ -319,10 +320,10 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
               </View>
             </View>
             {documentType !== 'quotation' && documentType !== 'receipt' && (
-              <View className="flex mb-5" pdfMode={pdfMode}>
+              <View className="flex mb-5 flex-nowrap" pdfMode={pdfMode}>
                 <View className="w-40" pdfMode={pdfMode}>
                   <EditableInput
-                    className="bold"
+                    className="bold right"
                     value={invoice.invoiceDueDateLabel}
                     onChange={(value) => handleChange('invoiceDueDateLabel', value)}
                     pdfMode={pdfMode}
