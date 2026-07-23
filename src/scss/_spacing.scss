@@ -20,6 +20,10 @@
 
 .mr-20 {
   margin-right: 20px;
+
+  @media (max-width: 600px) {
+    margin-right: 10px;
+  }
 }
 
 .mr-10 {
@@ -32,6 +36,10 @@
 
 .p-4-8 {
   padding: 4px 8px;
+
+  @media (max-width: 600px) {
+    padding: 4px 3px;
+  }
 }
 
 .p-5 {

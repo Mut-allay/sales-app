@@ -4,6 +4,11 @@
   max-width: 100%;
   padding: 0 12px;
   box-sizing: border-box;
+
+  @media (max-width: 600px) {
+    margin-top: 12px;
+    padding: 0 8px;
+  }
 }
 
 .input,
@@ -17,6 +22,11 @@
   transition:
     background 0.1s ease-in-out,
     border-color 0.2s ease-in-out;
+
+  @media (max-width: 600px) {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
 }
 
 .input,
@@ -45,9 +55,10 @@
   box-shadow: 0 0 17px 0 rgba(16, 40, 73, 0.09);
   word-break: break-word;
   overflow-wrap: break-word;
+  overflow-x: hidden;
 
   @media (max-width: 600px) {
-    padding: 20px 14px;
+    padding: 20px 10px;
   }
 }
 
@@ -270,4 +281,17 @@
   left: 0;
   border-radius: 4px;
   box-shadow: 2px 1px 6px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 600px) {
+  .row .input,
+  .row .span,
+  .row .textarea,
+  .bg-dark .input,
+  .bg-dark .span {
+    font-size: 11px;
+    padding-right: 2px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
 }
