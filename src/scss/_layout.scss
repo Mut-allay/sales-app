@@ -14,6 +14,10 @@
   align-items: center;
 }
 
+.align-top {
+  align-items: flex-start;
+}
+
 .center {
   text-align: center;
 }
@@ -62,18 +66,10 @@
 
 .w-17 {
   width: 17%;
-
-  @media (max-width: 600px) {
-    width: 33%;
-  }
 }
 
 .w-18 {
   width: 18%;
-
-  @media (max-width: 600px) {
-    width: 34%;
-  }
 }
 
 .w-60 {
@@ -108,12 +104,52 @@
 // Mobile money row — same style as bank table rows
 .mm-row {
   border: 1px solid $color-dark;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
-// No-wrap flex override (totals rows must never stack)
+// No-wrap flex override — children keep their desktop widths and can shrink
 .flex-nowrap {
   flex-wrap: nowrap !important;
+
+  > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 600px) {
+    > .w-48 { width: 48% !important; }
+    > .w-50 { width: 50% !important; }
+    > .w-55 { width: 55% !important; }
+    > .w-45 { width: 45% !important; }
+    > .w-60 { width: 60% !important; }
+    > .w-40 { width: 40% !important; }
+    > .w-17 { width: 17% !important; }
+    > .w-18 { width: 18% !important; }
+  }
+}
+
+// Header row — always 3 columns: logo | company (flex-1) | doc title
+.invoice-header {
+  flex-wrap: nowrap !important;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+// Logo column: fixed width, shrinks to content
+.logo-col {
+  flex-shrink: 0;
+  margin-right: 8px;
+
+  @media (max-width: 600px) {
+    margin-right: 6px;
+  }
+}
+
+// Document title column (INVOICE / QUOTATION / RECEIPT): fixed, right-aligned
+.doc-title-col {
+  flex-shrink: 0;
+  padding-left: 8px;
 }
 
 // Narrow currency symbol input — overrides the default .input width: 98%
@@ -184,5 +220,10 @@
   .row:hover &,
   .row:focus-within & {
     opacity: 1;
+  }
+
+  @media (max-width: 600px) {
+    right: 4px;
+    top: 4px;
   }
 }

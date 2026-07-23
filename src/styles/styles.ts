@@ -156,6 +156,16 @@ const styles: CSSClasses = {
     display: 'block',
   },
 
+  'logo-col': {
+    flexShrink: 0,
+    marginRight: '8px',
+  },
+
+  'doc-title-col': {
+    flexShrink: 0,
+    paddingLeft: '8px',
+  },
+
   'bank-row': {
     borderBottom: '1px solid #e3e3e3',
   },
