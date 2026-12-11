@@ -177,6 +177,22 @@
   display: block;
 }
 
+// Company logo: width comes from the resize slider (inline style); height is
+// capped so tall/portrait logos don't push the page down. Mirrors `logo` in
+// src/styles/styles.ts so the editor matches the PDF.
+.logo .image__img {
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+  object-position: left top;
+
+  // On phones, stop the logo squeezing the company details column.
+  @media (max-width: 600px) {
+    max-width: 25vw;
+    max-height: 70px;
+  }
+}
+
 .image__change {
   cursor: pointer;
   font-size: 14px;

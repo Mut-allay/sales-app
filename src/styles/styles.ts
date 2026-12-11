@@ -152,8 +152,13 @@ const styles: CSSClasses = {
     padding: '4px 12px 4px 0',
   },
 
+  // Keep logos in proportion and stop tall/portrait logos pushing the page down.
+  // Mirrors `.logo .image__img` in src/scss/_app.scss.
   logo: {
     display: 'block',
+    maxHeight: '100px',
+    objectFit: 'contain',
+    objectPosition: 'left top',
   },
 
   'logo-col': {

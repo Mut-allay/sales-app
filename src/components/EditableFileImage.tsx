@@ -101,7 +101,7 @@ const EditableFileImage: FC<Props> = ({
         <Image
           style={{
             ...compose(`image ${className ? className : ''}`),
-            maxWidth: width,
+            width: width || 100,
           }}
           src={value}
         />
@@ -118,7 +118,11 @@ const EditableFileImage: FC<Props> = ({
           <button type="button" className="image__upload" onClick={handleUpload}>
             {placeholder}
           </button>
-          <button type="button" className="image__upload" onClick={() => setShowUrlInput((v) => !v)}>
+          <button
+            type="button"
+            className="image__upload"
+            onClick={() => setShowUrlInput((v) => !v)}
+          >
             URL
           </button>
           {showUrlInput && (
@@ -144,13 +148,21 @@ const EditableFileImage: FC<Props> = ({
             src={value}
             className="image__img"
             alt={placeholder}
-            style={{ maxWidth: width || 100 }}
+            style={{ width: width || 100 }}
           />
 
-          <button type="button" className="image__change image__change--file" onClick={handleUpload}>
+          <button
+            type="button"
+            className="image__change image__change--file"
+            onClick={handleUpload}
+          >
             Change Image
           </button>
-          <button type="button" className="image__change image__change--url" onClick={() => setShowUrlInput((v) => !v)}>
+          <button
+            type="button"
+            className="image__change image__change--url"
+            onClick={() => setShowUrlInput((v) => !v)}
+          >
             Change URL
           </button>
           {showUrlInput && (
