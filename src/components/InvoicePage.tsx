@@ -168,31 +168,31 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
               pdfMode={pdfMode}
             />
             <EditableInput
-              className="center"
+              className="center tight"
               value={invoice.companyAddress}
               onChange={(value) => handleChange('companyAddress', value)}
               pdfMode={pdfMode}
             />
             <EditableInput
-              className="center"
+              className="center tight"
               value={invoice.companyCountry}
               onChange={(value) => handleChange('companyCountry', value)}
               pdfMode={pdfMode}
             />
             <EditableInput
-              className="center"
+              className="center tight"
               value={invoice.companyPhone}
               onChange={(value) => handleChange('companyPhone', value)}
               pdfMode={pdfMode}
             />
             <EditableInput
-              className="center"
+              className="center tight"
               value={invoice.companyEmail}
               onChange={(value) => handleChange('companyEmail', value)}
               pdfMode={pdfMode}
             />
             <EditableInput
-              className="center"
+              className="center tight"
               value={invoice.companyTpin}
               onChange={(value) => handleChange('companyTpin', value)}
               pdfMode={pdfMode}
@@ -221,7 +221,7 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
           </View>
         </View>
 
-        <View className="flex mt-40 align-top flex-nowrap" pdfMode={pdfMode}>
+        <View className="flex mt-30 align-top flex-nowrap invoice-details" pdfMode={pdfMode}>
           <View className="w-55" pdfMode={pdfMode}>
             <EditableInput
               className="bold dark mb-5"
@@ -236,24 +236,28 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
               pdfMode={pdfMode}
             />
             <EditableInput
+              className="tight"
               placeholder="Your Client's Name"
               value={invoice.clientName}
               onChange={(value) => handleChange('clientName', value)}
               pdfMode={pdfMode}
             />
             <EditableInput
+              className="tight"
               placeholder="Client's Address"
               value={invoice.clientAddress}
               onChange={(value) => handleChange('clientAddress', value)}
               pdfMode={pdfMode}
             />
             <EditableInput
+              className="tight"
               placeholder="City"
               value={invoice.clientAddress2}
               onChange={(value) => handleChange('clientAddress2', value)}
               pdfMode={pdfMode}
             />
             <EditableSelect
+              className="tight"
               options={countryList}
               value={invoice.clientCountry}
               onChange={(value) => handleChange('clientCountry', value)}
@@ -347,7 +351,7 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
           </View>
         </View>
 
-        <View className="mt-30 bg-dark flex flex-nowrap" pdfMode={pdfMode}>
+        <View className="mt-20 bg-dark flex flex-nowrap" pdfMode={pdfMode}>
           <View className="w-48 p-4-8" pdfMode={pdfMode}>
             <EditableInput
               className="white bold"
@@ -473,10 +477,7 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
                   pdfMode={pdfMode}
                 />
                 <Text className="right bold dark w-auto" pdfMode={pdfMode}>
-                  {(typeof subTotal !== 'undefined'
-                    ? subTotal
-                    : 0
-                  ).toFixed(2)}
+                  {(typeof subTotal !== 'undefined' ? subTotal : 0).toFixed(2)}
                 </Text>
               </View>
             </View>
@@ -579,7 +580,7 @@ const InvoicePage: FC<Props> = ({ data, pdfMode, onChange, onSaveToHistory, docu
           </View>
         )}
         {documentType !== 'receipt' && (
-          <View className="mt-20" pdfMode={pdfMode}>
+          <View className="mt-20" pdfMode={pdfMode} wrap={false}>
             <EditableInput
               className="bold w-100"
               value={invoice.termLabel}

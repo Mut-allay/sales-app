@@ -8,12 +8,12 @@ A browser-based document generator for **invoices, quotations, and receipts** �
 
 ## At a Glance
 
-| Metric | Value |
-|--------|-------|
-| Document Types | 3 (Invoice, Quotation, Receipt) |
-| App Routes | 5 |
-| Architecture | 100% Client-Side |
-| Backend / API | None |
+| Metric          | Value                             |
+| --------------- | --------------------------------- |
+| Document Types  | 3 (Invoice, Quotation, Receipt)   |
+| App Routes      | 5                                 |
+| Architecture    | 100% Client-Side                  |
+| Backend / API   | None                              |
 | Offline Support | PWA (installable, service worker) |
 
 ---
@@ -22,40 +22,40 @@ A browser-based document generator for **invoices, quotations, and receipts** �
 
 ### Core Framework
 
-| Package | Version | Role |
-|---------|---------|------|
-| `react` | ^18.2.0 | UI rendering |
-| `react-dom` | ^18.2.0 | DOM renderer |
-| `typescript` | ^5.4.3 | Type safety |
-| `vite` | ^5.2.7 | Dev server & bundler |
-| `@vitejs/plugin-react-swc` | ^3.6.0 | Fast JSX transform (SWC) |
+| Package                    | Version | Role                     |
+| -------------------------- | ------- | ------------------------ |
+| `react`                    | ^18.2.0 | UI rendering             |
+| `react-dom`                | ^18.2.0 | DOM renderer             |
+| `typescript`               | ^5.4.3  | Type safety              |
+| `vite`                     | ^5.2.7  | Dev server & bundler     |
+| `@vitejs/plugin-react-swc` | ^3.6.0  | Fast JSX transform (SWC) |
 
 ### PDF & Document
 
-| Package | Version | Role |
-|---------|---------|------|
-| `@react-pdf/renderer` | ^3.4.2 | PDF generation from React |
-| `file-saver` | ^2.0.5 | Template `.template` file save |
-| `date-fns` | ^3.6.0 | Date formatting for doc fields |
-| `react-datepicker` | ^6.6.0 | Calendar date picker UI |
+| Package               | Version | Role                           |
+| --------------------- | ------- | ------------------------------ |
+| `@react-pdf/renderer` | ^3.4.2  | PDF generation from React      |
+| `file-saver`          | ^2.0.5  | Template `.template` file save |
+| `date-fns`            | ^3.6.0  | Date formatting for doc fields |
+| `react-datepicker`    | ^6.6.0  | Calendar date picker UI        |
 
 ### UI & Styling
 
-| Package | Version | Role |
-|---------|---------|------|
-| `sass` | ^1.72.0 | SCSS utility classes |
-| `react-router-dom` | ^7.14.0 | Client-side routing |
-| `react-textarea-autosize` | ^8.5.3 | Auto-growing textareas |
-| `rc-slider` | 10.5.0 | Logo width resize slider |
-| `@uidotdev/usehooks` | ^2.4.1 | `useDebounce` for PDF re-render |
+| Package                   | Version | Role                            |
+| ------------------------- | ------- | ------------------------------- |
+| `sass`                    | ^1.72.0 | SCSS utility classes            |
+| `react-router-dom`        | ^7.14.0 | Client-side routing             |
+| `react-textarea-autosize` | ^8.5.3  | Auto-growing textareas          |
+| `rc-slider`               | 10.5.0  | Logo width resize slider        |
+| `@uidotdev/usehooks`      | ^2.4.1  | `useDebounce` for PDF re-render |
 
 ### Validation & Tooling
 
-| Package | Version | Role |
-|---------|---------|------|
-| `zod` | ^3.22.4 | Invoice schema validation & parse |
-| `prettier` | ^3.2.5 | Code formatting (devDep) |
-| `gh-pages` | ^6.1.1 | GitHub Pages deploy (unused) |
+| Package    | Version | Role                              |
+| ---------- | ------- | --------------------------------- |
+| `zod`      | ^3.22.4 | Invoice schema validation & parse |
+| `prettier` | ^3.2.5  | Code formatting (devDep)          |
+| `gh-pages` | ^6.1.1  | GitHub Pages deploy (unused)      |
 
 **Styling approach:** CSS utility classes serve double duty — applied as `className` strings in HTML mode and mapped to React-PDF `CSSProperties` objects via `compose()` in PDF mode. Any new class must be added to **both** `src/scss/` and `src/styles/styles.ts`.
 
@@ -69,39 +69,39 @@ The app uses a single shared document component (`InvoicePage`) for all three do
 
 Every component has two render paths controlled by `pdfMode?: boolean`:
 
-| Component | HTML mode | PDF mode |
-|-----------|-----------|----------|
-| `Document` | `<React.Fragment>` | `@react-pdf` Document |
-| `Page` | `<div>` | A4 PdfPage (595×842pt) |
-| `View` | `<div>` | PdfView + `compose()` |
-| `Text` | `<span class="span">` | PdfText + `compose()` |
-| `EditableInput` | `<input type="text">` | PdfText (static) |
-| `EditableTextarea` | `<textarea>` | PdfText (static) |
-| `EditableSelect` | `<select>` | PdfText (static) |
-| `EditableCalendarInput` | react-datepicker | PdfText (static) |
-| `EditableFileImage` | upload UI + slider | `@react-pdf` Image |
+| Component               | HTML mode             | PDF mode               |
+| ----------------------- | --------------------- | ---------------------- |
+| `Document`              | `<React.Fragment>`    | `@react-pdf` Document  |
+| `Page`                  | `<div>`               | A4 PdfPage (595×842pt) |
+| `View`                  | `<div>`               | PdfView + `compose()`  |
+| `Text`                  | `<span class="span">` | PdfText + `compose()`  |
+| `EditableInput`         | `<input type="text">` | PdfText (static)       |
+| `EditableTextarea`      | `<textarea>`          | PdfText (static)       |
+| `EditableSelect`        | `<select>`            | PdfText (static)       |
+| `EditableCalendarInput` | react-datepicker      | PdfText (static)       |
+| `EditableFileImage`     | upload UI + slider    | `@react-pdf` Image     |
 
 ### State & Persistence
 
 All data lives in `localStorage` — no server required.
 
-| Key | Contents |
-|-----|----------|
-| `invoiceData` | Active invoice document state |
-| `quotationData` | Active quotation document state |
-| `receiptData` | Active receipt document state |
-| `contacts` | Contacts & leads list (JSON array) |
-| `history` | Saved document history (JSON array) |
+| Key             | Contents                            |
+| --------------- | ----------------------------------- |
+| `invoiceData`   | Active invoice document state       |
+| `quotationData` | Active quotation document state     |
+| `receiptData`   | Active receipt document state       |
+| `contacts`      | Contacts & leads list (JSON array)  |
+| `history`       | Saved document history (JSON array) |
 
 ### Routing
 
-| Route | Page | DocumentType |
-|-------|------|--------------|
-| `/` | Invoice editor | `invoice` |
-| `/quotation` | Quotation editor | `quotation` |
-| `/receipt` | Receipt editor | `receipt` |
-| `/contacts` | Contacts & Leads | — |
-| `/history` | Document History | — |
+| Route        | Page             | DocumentType |
+| ------------ | ---------------- | ------------ |
+| `/`          | Invoice editor   | `invoice`    |
+| `/quotation` | Quotation editor | `quotation`  |
+| `/receipt`   | Receipt editor   | `receipt`    |
+| `/contacts`  | Contacts & Leads | —            |
+| `/history`   | Document History | —            |
 
 ---
 
@@ -175,37 +175,37 @@ The `Invoice` type (defined as a Zod schema in `src/data/types.ts`) is the singl
 
 ### Invoice Schema Fields
 
-| Field | Description |
-|-------|-------------|
-| `logo` / `logoWidth` | Company logo (base64/URL) and display width |
-| `title` | Document title (INVOICE / QUOTATION / RECEIPT) |
-| `companyName` | Editable company name in header |
-| `companyAddress` / `companyAddress2` | Street address and optional second line |
-| `companyCountry` | Country (free text) |
-| `companyPhone` / `companyEmail` / `companyTpin` | Contact and tax registration details |
-| `billTo` / `clientName` / `clientAddress` / `clientAddress2` / `clientCountry` | Client billing details |
-| `invoiceTitleLabel` / `invoiceTitle` | Document number label and value |
-| `invoiceDateLabel` / `invoiceDate` | Issue date label and value |
-| `invoiceDueDateLabel` / `invoiceDueDate` | Due date label and value (invoice only) |
-| `productLineDescription` / `Quantity` / `QuantityRate` / `QuantityAmount` | Column header labels |
-| `productLines[]` | Array of `{description, quantity, rate}` |
-| `subTotalLabel` / `totalLabel` / `currency` | Totals row labels and currency symbol |
-| `notesLabel` / `notes` | Payment Details section label and body |
-| `mobileMoneyNumber` | Mobile payment number |
-| `bankAccountName` / `bankAccountNumber` / `bankBranchName` / `bankSwiftCode` | Bank details table cells |
-| `termLabel` / `term` | Terms & Conditions label and body |
+| Field                                                                          | Description                                    |
+| ------------------------------------------------------------------------------ | ---------------------------------------------- |
+| `logo` / `logoWidth`                                                           | Company logo (base64/URL) and display width    |
+| `title`                                                                        | Document title (INVOICE / QUOTATION / RECEIPT) |
+| `companyName`                                                                  | Editable company name in header                |
+| `companyAddress` / `companyAddress2`                                           | Street address and optional second line        |
+| `companyCountry`                                                               | Country (free text)                            |
+| `companyPhone` / `companyEmail` / `companyTpin`                                | Contact and tax registration details           |
+| `billTo` / `clientName` / `clientAddress` / `clientAddress2` / `clientCountry` | Client billing details                         |
+| `invoiceTitleLabel` / `invoiceTitle`                                           | Document number label and value                |
+| `invoiceDateLabel` / `invoiceDate`                                             | Issue date label and value                     |
+| `invoiceDueDateLabel` / `invoiceDueDate`                                       | Due date label and value (invoice only)        |
+| `productLineDescription` / `Quantity` / `QuantityRate` / `QuantityAmount`      | Column header labels                           |
+| `productLines[]`                                                               | Array of `{description, quantity, rate}`       |
+| `subTotalLabel` / `totalLabel` / `currency`                                    | Totals row labels and currency symbol          |
+| `notesLabel` / `notes`                                                         | Payment Details section label and body         |
+| `mobileMoneyNumber`                                                            | Mobile payment number                          |
+| `bankAccountName` / `bankAccountNumber` / `bankBranchName` / `bankSwiftCode`   | Bank details table cells                       |
+| `termLabel` / `term`                                                           | Terms & Conditions label and body              |
 
 ### Document Type Differences
 
-| Section | Invoice | Quotation | Receipt |
-|---------|---------|-----------|---------|
-| Due date field | Shown | Hidden | Hidden |
-| Payment Details | Shown | Shown | Hidden |
-| Bank Details table | Shown | Shown | Hidden |
-| Terms & Conditions | Shown | Shown | Hidden |
-| "Bill To" label | Bill To: | Prepared For: | Received From: |
-| Doc # label | Invoice# | Quotation# | Receipt# |
-| Date label | Invoice Date | Quotation Date | Receipt Date |
+| Section            | Invoice      | Quotation      | Receipt        |
+| ------------------ | ------------ | -------------- | -------------- |
+| Due date field     | Shown        | Hidden         | Hidden         |
+| Payment Details    | Shown        | Shown          | Hidden         |
+| Bank Details table | Shown        | Shown          | Hidden         |
+| Terms & Conditions | Shown        | Shown          | Hidden         |
+| "Bill To" label    | Bill To:     | Prepared For:  | Received From: |
+| Doc # label        | Invoice#     | Quotation#     | Receipt#       |
+| Date label         | Invoice Date | Quotation Date | Receipt Date   |
 
 ### Other Types
 
@@ -219,34 +219,34 @@ The `Invoice` type (defined as a Zod schema in `src/data/types.ts`) is the singl
 
 ### Key Source Files
 
-| File | Role |
-|------|------|
-| `src/App.tsx` | Router, localStorage load/save, history |
-| `src/components/InvoicePage.tsx` | Core editor + PDF layout (610 lines) |
-| `src/components/DownloadPDF.tsx` | PDF link, template save/load |
-| `src/components/Nav.tsx` | Top navigation bar |
-| `src/pages/ContactsPage.tsx` | Contact CRUD UI |
-| `src/pages/HistoryPage.tsx` | History list + re-download |
-| `src/data/types.ts` | Zod schema, TypeScript types |
-| `src/data/initialData.ts` | Default values for all doc types |
-| `src/styles/styles.ts` | CSS class → CSSProperties map (PDF) |
-| `src/styles/compose.ts` | Merges utility classes for PDF Views |
+| File                             | Role                                    |
+| -------------------------------- | --------------------------------------- |
+| `src/App.tsx`                    | Router, localStorage load/save, history |
+| `src/components/InvoicePage.tsx` | Core editor + PDF layout (610 lines)    |
+| `src/components/DownloadPDF.tsx` | PDF link, template save/load            |
+| `src/components/Nav.tsx`         | Top navigation bar                      |
+| `src/pages/ContactsPage.tsx`     | Contact CRUD UI                         |
+| `src/pages/HistoryPage.tsx`      | History list + re-download              |
+| `src/data/types.ts`              | Zod schema, TypeScript types            |
+| `src/data/initialData.ts`        | Default values for all doc types        |
+| `src/styles/styles.ts`           | CSS class → CSSProperties map (PDF)     |
+| `src/styles/compose.ts`          | Merges utility classes for PDF Views    |
 
 ### SCSS Partials
 
-| File | Role |
-|------|------|
-| `_variables.scss` | Color tokens and palette |
-| `_typography.scss` | Body font, inputs, button resets |
-| `_layout.scss` | Flex/width utilities, bank table, mobile breakpoints |
-| `_spacing.scss` | Margin and padding utility classes |
-| `_text.scss` | Text alignment and size utilities |
-| `_color.scss` | Background and text color utilities |
-| `_icons.scss` | Add / remove icon CSS |
-| `_app.scss` | Invoice wrapper, download toolbar, logo UI |
-| `_nav.scss` | Top navigation styles |
-| `_contacts.scss` | Contacts page layout and cards |
-| `_history.scss` | History page layout and cards |
+| File               | Role                                                 |
+| ------------------ | ---------------------------------------------------- |
+| `_variables.scss`  | Color tokens and palette                             |
+| `_typography.scss` | Body font, inputs, button resets                     |
+| `_layout.scss`     | Flex/width utilities, bank table, mobile breakpoints |
+| `_spacing.scss`    | Margin and padding utility classes                   |
+| `_text.scss`       | Text alignment and size utilities                    |
+| `_color.scss`      | Background and text color utilities                  |
+| `_icons.scss`      | Add / remove icon CSS                                |
+| `_app.scss`        | Invoice wrapper, download toolbar, logo UI           |
+| `_nav.scss`        | Top navigation styles                                |
+| `_contacts.scss`   | Contacts page layout and cards                       |
+| `_history.scss`    | History page layout and cards                        |
 
 ---
 

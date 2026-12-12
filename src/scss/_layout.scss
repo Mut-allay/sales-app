@@ -116,14 +116,54 @@
   }
 
   @media (max-width: 600px) {
-    > .w-48 { width: 48% !important; }
-    > .w-50 { width: 50% !important; }
-    > .w-55 { width: 55% !important; }
-    > .w-45 { width: 45% !important; }
-    > .w-60 { width: 60% !important; }
-    > .w-40 { width: 40% !important; }
-    > .w-17 { width: 17% !important; }
-    > .w-18 { width: 18% !important; }
+    > .w-48 {
+      width: 48% !important;
+    }
+    > .w-50 {
+      width: 50% !important;
+    }
+    > .w-55 {
+      width: 55% !important;
+    }
+    > .w-45 {
+      width: 45% !important;
+    }
+    > .w-60 {
+      width: 60% !important;
+    }
+    > .w-40 {
+      width: 40% !important;
+    }
+    > .w-17 {
+      width: 17% !important;
+    }
+    > .w-18 {
+      width: 18% !important;
+    }
+  }
+}
+
+// Address lines (company details, Bill To). Tightened only in the PDF
+// (`tight` in src/styles/styles.ts); the editor keeps full-height inputs so
+// they stay easy to tap.
+.tight {
+}
+
+// Bill To + invoice number/dates row. On phones the two halves are too narrow
+// for labels like "Invoice Date" and the dates, so stack them full-width.
+// HTML-only: the PDF page is always wide enough for the side-by-side layout.
+.invoice-details.flex-nowrap {
+  @media (max-width: 600px) {
+    flex-wrap: wrap !important;
+
+    > .w-55,
+    > .w-45 {
+      width: 100% !important;
+    }
+
+    > .w-45 {
+      margin-top: 16px;
+    }
   }
 }
 

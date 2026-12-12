@@ -12,7 +12,9 @@ const View: FC<PropsWithChildren<Props>> = ({ className, pdfMode, wrap, children
   return (
     <>
       {pdfMode ? (
-        <PdfView wrap={wrap} style={compose('view ' + (className ? className : ''))}>{children}</PdfView>
+        <PdfView wrap={wrap} style={compose('view ' + (className ? className : ''))}>
+          {children}
+        </PdfView>
       ) : (
         <div className={'view ' + (className ? className : '')}>{children}</div>
       )}

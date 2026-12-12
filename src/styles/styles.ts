@@ -145,11 +145,19 @@ const styles: CSSClasses = {
     fontFamily: 'Nunito',
     fontSize: '13px',
     color: '#555',
-    padding: '40px 35px',
+    padding: '30px 35px',
   },
 
   span: {
     padding: '4px 12px 4px 0',
+  },
+
+  // Address lines (company details, Bill To). Less vertical padding than
+  // 'span' so these stacked lines read as one block and leave room for the
+  // Payment Details section on page 1. PDF-only: see `.tight` in _layout.scss.
+  tight: {
+    paddingTop: '1px',
+    paddingBottom: '1px',
   },
 
   // Keep logos in proportion and stop tall/portrait logos pushing the page down.
@@ -195,6 +203,10 @@ const styles: CSSClasses = {
     paddingRight: '4px',
   },
 
+  // Bank / mobile money table cells have no vertical padding in the PDF (the
+  // text inside already gets 4px top/bottom from 'span'). This is tighter than
+  // the HTML editor (src/scss/_layout.scss) so the Payment Details block, which
+  // never splits across pages, fits on page 1 of a typical invoice.
   'bank-table': {
     border: '1px solid #222',
   },
@@ -212,19 +224,19 @@ const styles: CSSClasses = {
   'bt-label': {
     width: '50%',
     borderRight: '1px solid #222',
-    padding: '10px 8px',
+    padding: '0 8px',
     fontWeight: 'bold',
     textAlign: 'center',
   },
 
   'bt-value': {
     width: '50%',
-    padding: '10px 8px',
+    padding: '0 8px',
     textAlign: 'center',
   },
 
   'bt-cell': {
-    padding: '10px 8px',
+    padding: '0 8px',
   },
 }
 

@@ -125,12 +125,23 @@
       width: 36px;
       height: 36px;
       flex-shrink: 0;
+      // The desktop side panel spaces icons with .mt-40; in the horizontal
+      // phone toolbar that pushed Save Template below the other icons.
+      margin-top: 0;
     }
 
     p {
       font-size: 11px;
       text-align: center;
       margin: 0;
+      // Wrap captions between words only ("Save / Template"), never mid-word.
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+
+    @media (max-width: 360px) {
+      gap: 8px;
+      padding: 10px;
     }
   }
 }
